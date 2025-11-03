@@ -3,6 +3,9 @@
 class SolidQueue::InstallGenerator < Rails::Generators::Base
   source_root File.expand_path("templates", __dir__)
 
+  class_option :environment, type: :string, aliases: "-e", default: "production",
+    desc: "The environment for the configuration (default: production)"
+
   def copy_files
     template "config/queue.yml"
     template "config/recurring.yml"
@@ -12,7 +15,7 @@ class SolidQueue::InstallGenerator < Rails::Generators::Base
   end
 
   def configure_adapter_and_database
-    pathname = Pathname(destination_root).join("config/environments/production.rb")
+    pathname = Pathname(destination_root).join("config/environments/#{options[:environment]}.rb")
 
     gsub_file pathname, /\n\s*config\.solid_queue\.connects_to\s+=.*\n/, "\n", verbose: false
     gsub_file pathname, /(# )?config\.active_job\.queue_adapter\s+=.*\n/,

@@ -43,7 +43,15 @@ Solid Queue is configured by default in new Rails 8 applications. If you're runn
 
 (Note: The minimum supported version of Rails is 7.1 and Ruby is 3.1.6.)
 
-This will configure Solid Queue as the production Active Job backend, create the configuration files `config/queue.yml` and `config/recurring.yml`, and create the `db/queue_schema.rb`. It'll also create a `bin/jobs` executable wrapper that you can use to start Solid Queue.
+This will configure Solid Queue as the production Active Job backend by default. To configure for a different environment, you can specify it:
+
+```bash
+bin/rails solid_queue:install[development]
+# or
+bin/rails generate solid_queue:install -e development
+```
+
+The install command creates the configuration files `config/queue.yml` and `config/recurring.yml`, the `db/queue_schema.rb`, and a `bin/jobs` executable wrapper that you can use to start Solid Queue.
 
 Once you've done that, you will have to add the configuration for the queue database in `config/database.yml`. If you're using SQLite, it'll look like this:
 
@@ -83,7 +91,14 @@ For small projects, you can run Solid Queue on the same machine as your webserve
 
 ### Usage in development and other non-production environments
 
-Calling `bin/rails solid_queue:install` will automatically add `config.solid_queue.connects_to = { database: { writing: :queue } }` to `config/environments/production.rb`. In order to use Solid Queue in other environments (such as development or staging), you'll need to add a similar configuration(s).
+Calling `bin/rails solid_queue:install` will automatically add `config.solid_queue.connects_to = { database: { writing: :queue } }` to `config/environments/production.rb`. To install for a different environment, use the `--environment` option:
+
+```bash
+bin/rails solid_queue:install --environment=development
+bin/rails solid_queue:install -e staging
+```
+
+Alternatively, you can manually add the configuration to other environment files.
 
 For example, if you're using SQLite in development, update `database.yml` as follows:
 

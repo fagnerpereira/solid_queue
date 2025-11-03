@@ -7,5 +7,12 @@ Example:
     This will perform the following:
         Adds solid_queue db schema
         Adds default configurations
-        Replaces Active Job's adapter in environment configuration
+        Replaces Active Job's adapter in production environment configuration
         Installs bin/jobs binstub to start the supervisor
+
+    You can specify a different environment:
+
+    bin/rails generate solid_queue:install --environment=development
+    bin/rails generate solid_queue:install -e staging
+
+    This will configure solid_queue for the specified environment instead of production
